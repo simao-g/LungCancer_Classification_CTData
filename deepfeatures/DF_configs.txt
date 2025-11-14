@@ -1,0 +1,37 @@
+[deep]
+mode = 2.5d          
+; '2d' usa TODAS as slices e agrega (média); '2.5d' usa slab central k
+k_slices = 9
+device = cpu         
+; ou cuda
+overwrite = true     
+; reescrever deep_features.csv em cada run
+
+[fusion]
+enabled = false       
+; juntar radiomics.csv ao deep (inner join por nodule_id/patient_id/y)
+
+[correlation]
+enabled = true
+method = pearson
+; spearman | ranking
+within_thresh = 0.90
+
+[pca]
+n_components = 256   
+
+[io]
+manifest_csv = dataset_nodules/nodule_distance_summary.csv
+radiomics_csv = datasets/radiomics_features_3d_auto.csv
+deep_csv = DF_CSVs/deep_features.csv
+fused_csv = DF_CSVs/fused_raw.csv
+fused_clean_csv = DF_CSVs/fused_clean.csv
+
+[columns]
+nodule_id = nodule_id
+patient_id = patient_id
+label = y
+npz_path = nodule_patches_npz
+
+[centers]
+path = dataset_nodules/dataset_centers.npz
